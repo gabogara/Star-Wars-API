@@ -10,7 +10,7 @@ const CatHistory = ({ cats }) => {
           const breed = cat.breeds?.[0];
           return (
             <li key={cat.id} className="cat-history_card">
-              <img src={cat.url} alt={cat?.name} width={100} />
+              <img src={cat.url} alt={breed?.name ?? "Cat"} />
               <p className="cat-history_breed">
                 {breed?.name ?? "Unknown Breed Name"}
               </p>
