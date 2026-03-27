@@ -31,6 +31,7 @@ const App = () => {
         const data = await catService.index();
         newCat = data[0];
         const breed = newCat.breeds?.[0];
+         if (!breed) continue;
 
         const isBanned =
           breed &&

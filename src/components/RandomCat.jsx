@@ -10,10 +10,10 @@ const RandomCat = ({ fetchData, cat, loading, onBan }) => {
           {breed && (
             <div className="random-cat_info">
               <h2 className="clickable" onClick={() => onBan(breed.name)}>
-                {cat.breeds[0].name}
+                {breed.name}
               </h2>
               <p className="clickable" onClick={() => onBan(breed.origin)}>
-                🌍 {cat.breeds[0].origin}
+                🌍 {breed.origin}
               </p>
               <p className="clickable" onClick={() => onBan(breed.temperament)}>
                 😸 {breed.temperament}
