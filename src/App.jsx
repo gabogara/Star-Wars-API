@@ -2,19 +2,46 @@ import { useState } from "react";
 import * as catService from "./services/catService.js";
 import RandomCat from "./components/RandomCat.jsx";
 import CatHistory from "./components/CatHistory.jsx";
+import BanList from "./components/BanList.jsx";
 
 const App = () => {
   const [cat, setCat] = useState(null);
   const [loading, setLoading] = useState(false);
   const [cats, setCats] = useState([]);
+  const [bannedBreeds, setBannedBreeds] = useState([]);
+
+  const handleBan = (value) => {
+    setBannedBreeds((prev) => {
+      if (prev.includes(value)) return prev;
+      return [...prev, value];
+    });
+  };
+  const handleUnban = (value) => {
+    setBannedBreeds((prev) => prev.filter((item) => item !== value));
+  };
 
   const fetchData = async () => {
     setLoading(true);
     try {
       const data = await catService.index();
       console.log("Data:", data[0]);
-      setCat(data[0]);
-      setCats((prev) => [...prev, data[0]]);
+      const newCat = data[0];
+      const breed = newCat.breeds?.[0];
+
+      const isBanned =
+        breed &&
+        (bannedBreeds.includes(breed.origin) ||
+          bannedBreeds.includes(breed.temperament) ||
+          bannedBreeds.includes(breed.name));
+
+      if (isBanned) {
+        fetchData();
+        return;
+      }
+
+      setCat(newCat);
+
+      setCats((prev) => [...prev, newCat]);
     } catch (error) {
       console.log(error);
     } finally {
@@ -26,8 +53,14 @@ const App = () => {
     <div>
       <h1>MeowDiscover</h1>
       <h3>Find Your Next Favorite Cat</h3>
-      <RandomCat cat={cat} fetchData={fetchData} loading={loading} />
+      <RandomCat
+        cat={cat}
+        fetchData={fetchData}
+        loading={loading}
+        onBan={handleBan}
+      />
       <CatHistory cats={cats} />
+      <BanList bannedBreeds={bannedBreeds} onBan={handleUnban} />
     </div>
   );
 };
