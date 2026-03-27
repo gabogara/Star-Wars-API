@@ -1,0 +1,24 @@
+.random-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.random-cat img {
+  width: 360px;
+  height: 260px;
+  object-fit: cover;
+}
+
+.random-cat_info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}

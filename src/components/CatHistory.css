@@ -1,0 +1,33 @@
+.cat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cat-history_grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cat-history_card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 160px;
+}
+
+.cat-history_card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.cat-history_breed {
+  color: var(--accent);
+  font-weight: 500;
+}

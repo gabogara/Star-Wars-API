@@ -1,28 +1,22 @@
+import "./RandomCat.css";
+
 const RandomCat = ({ fetchData, cat, loading, onBan }) => {
+  const breed = cat?.breeds?.[0];
   return (
-    <div>
+    <div className="random-cat">
       {cat && (
         <>
-          <img src={cat.url} alt="Aleatory Cat" width={400} />
-          {cat.breeds?.[0] && (
-            <div>
-              <h2
-                onClick={() => onBan(cat.breeds[0].name)}
-                style={{ cursor: "pointer" }}
-              >
-                Name: {cat.breeds[0].name}
+          <img src={cat.url} alt="Aleatory Cat" className="random-cat_img" />
+          {breed && (
+            <div className="random-cat_info">
+              <h2 className="clickable" onClick={() => onBan(breed.name)}>
+                {cat.breeds[0].name}
               </h2>
-              <p
-                onClick={() => onBan(cat.breeds[0].origin)}
-                style={{ cursor: "pointer" }}
-              >
+              <p className="clickable" onClick={() => onBan(breed.origin)}>
                 🌍 {cat.breeds[0].origin}
               </p>
-              <p
-                onClick={() => onBan(cat.breeds[0].temperament)}
-                style={{ cursor: "pointer" }}
-              >
-                😸 {cat.breeds[0].temperament}
+              <p className="clickable" onClick={() => onBan(breed.temperament)}>
+                😸 {breed.temperament}
               </p>
             </div>
           )}

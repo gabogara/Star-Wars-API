@@ -1,0 +1,32 @@
+.ban-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ban-list_items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ban-list_tag {
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.ban-list_tag:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.ban-list_empty {
+  color: var(--text-muted);
+  font-style: italic;
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 import * as catService from "./services/catService.js";
 import RandomCat from "./components/RandomCat.jsx";
 import CatHistory from "./components/CatHistory.jsx";
@@ -20,49 +21,51 @@ const App = () => {
     setBannedBreeds((prev) => prev.filter((item) => item !== value));
   };
 
-const fetchData = async () => {
-  setLoading(true);
-  try {
-    let newCat = null;
-    let validCat = false;
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      let newCat = null;
+      let validCat = false;
 
-    while (!validCat) {
-      const data = await catService.index();
-      newCat = data[0];
-      const breed = newCat.breeds?.[0];
+      while (!validCat) {
+        const data = await catService.index();
+        newCat = data[0];
+        const breed = newCat.breeds?.[0];
 
-      const isBanned =
-        breed &&
-        (bannedBreeds.includes(breed.name) ||
-          bannedBreeds.includes(breed.origin) ||
-          bannedBreeds.includes(breed.temperament));
+        const isBanned =
+          breed &&
+          (bannedBreeds.includes(breed.name) ||
+            bannedBreeds.includes(breed.origin) ||
+            bannedBreeds.includes(breed.temperament));
 
-      if (!isBanned) {
-        validCat = true;
+        if (!isBanned) {
+          validCat = true;
+        }
       }
-    }
 
-    setCat(newCat);
-    setCats((prev) => [...prev, newCat]);
-  } catch (error) {
-    console.log(error);
-  } finally {
-    setLoading(false);
-  }
-};
+      setCat(newCat);
+      setCats((prev) => [...prev, newCat]);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <div>
-      <h1>MeowDiscover</h1>
-      <h3>Find Your Next Favorite Cat</h3>
+    <div className="app">
+      <header className="app-header">
+        <h1>MeowDiscover</h1>
+        <p>Find Your Next Favorite Cat</p>
+      </header>
       <RandomCat
         cat={cat}
         fetchData={fetchData}
         loading={loading}
         onBan={handleBan}
       />
-      <CatHistory cats={cats} />
       <BanList bannedBreeds={bannedBreeds} onBan={handleUnban} />
+      <CatHistory cats={cats} />
     </div>
   );
 };
