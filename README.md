@@ -1,4 +1,4 @@
-# Web Development Project 4 - *MeowDiscover*
+# Web Development Project 4 - _MeowDiscover_
 
 Submitted by: **Gabriel Restrepo**
 
@@ -8,31 +8,30 @@ Time spent: **18** hours spent in total
 
 ## Required Features
 
-The following **required** functionality is completed: 
+The following **required** functionality is completed:
 
 - [x] **Application features a button that creates a new API fetch request on click and displays at least three attributes and an image obtained from the returned JSON data**
   - The type of attribute displayed for each image is consistent across API calls (breed name, origin, temperament)
 - [x] **Only one item/data from API call response is viewable at a time and at least one image is displayed per API call**
-  - A single result of an API call is displayed at a time 
+  - A single result of an API call is displayed at a time
   - Displayed attributes match the displayed image
   - There is at least one image per API call
 - [x] **API call response results should appear random to the user**
   - Clicking the button generates a new random result each time
   - Repeat results are possible but infrequent due to the API dataset size
-- [x] **Clicking on a displayed value for one attribute adds it to a displayed ban **list**
+- [x] **Clicking on a displayed value for one attribute adds it to a displayed ban **list\*\*
   - Multiple attributes are clickable (breed name, origin, temperament)
   - Clicking a value adds it immediately to the ban list
   - Clicking a value in the ban list removes it immediately
 - [x] **Attributes on the ban list prevent further images/API results with that attribute from being displayed**
   - Results are filtered before rendering to ensure banned values never appear
   - The app continues fetching until a valid (non-banned) result is found
-  -  [x] _To ensure an accurate grade, your recording **must** show that when clicked, an attribute in the ban list is immediately removed from the list of banned attributes_
-
+  - [x] _To ensure an accurate grade, your recording **must** show that when clicked, an attribute in the ban list is immediately removed from the list of banned attributes_
 
 The following **optional** features are implemented:
 
 - [x] Multiple types of attributes are clickable and can be added to the ban list
-- [x] Users can see a stored history of their previously displayed  results from this session
+- [x] Users can see a stored history of their previously displayed results from this session
   - A dedicated section of the application displays all the previous images/attributes seen before
   - Each new API call updates the history with the latest valid result
 
@@ -40,7 +39,7 @@ The following **optional** features are implemented:
 
 Here's a walkthrough of implemented required features:
 
-<img src='https://i.imgur.com/79geWW8.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+<img src='https://i.imgur.com/fz8ev4T.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
 GIF created with [Kap](https://getkap.co/)
 
