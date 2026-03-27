@@ -20,34 +20,36 @@ const App = () => {
     setBannedBreeds((prev) => prev.filter((item) => item !== value));
   };
 
-  const fetchData = async () => {
-    setLoading(true);
-    try {
+const fetchData = async () => {
+  setLoading(true);
+  try {
+    let newCat = null;
+    let validCat = false;
+
+    while (!validCat) {
       const data = await catService.index();
-      console.log("Data:", data[0]);
-      const newCat = data[0];
+      newCat = data[0];
       const breed = newCat.breeds?.[0];
 
       const isBanned =
         breed &&
-        (bannedBreeds.includes(breed.origin) ||
-          bannedBreeds.includes(breed.temperament) ||
-          bannedBreeds.includes(breed.name));
+        (bannedBreeds.includes(breed.name) ||
+          bannedBreeds.includes(breed.origin) ||
+          bannedBreeds.includes(breed.temperament));
 
-      if (isBanned) {
-        fetchData();
-        return;
+      if (!isBanned) {
+        validCat = true;
       }
-
-      setCat(newCat);
-
-      setCats((prev) => [...prev, newCat]);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
     }
-  };
+
+    setCat(newCat);
+    setCats((prev) => [...prev, newCat]);
+  } catch (error) {
+    console.log(error);
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div>
